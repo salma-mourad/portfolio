@@ -2,7 +2,7 @@
 
 Site personnel présentant mes projets en data engineering, data science et data analysis.
 
-**Site en ligne :** _lien à ajouter après le déploiement_
+**Site en ligne :** https://salma-mourad.vercel.app
 
 ## Contenu
 
