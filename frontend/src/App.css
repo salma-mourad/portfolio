@@ -286,3 +286,76 @@
 .prolongement-titre { color: var(--texte) !important; font-weight: 600; font-size: 15px; }
 .prolongement ul { margin: 8px 0 0; padding-left: 18px; color: var(--texte-doux); line-height: 1.55; font-size: 15px; display: flex; flex-direction: column; gap: 4px; }
 .prolongement li::marker { color: var(--accent); }
+
+/* ---------- Menu : bureau ---------- */
+.menu { display: flex; align-items: center; gap: 28px; }
+.burger { display: none; }
+.menu-fond { display: none; }
+
+/* ---------- Menu latéral sur téléphone ---------- */
+@media (max-width: 700px) {
+  .header-fond { backdrop-filter: none; background: var(--fond); }
+  .header { flex-wrap: nowrap; padding-top: 12px; padding-bottom: 12px; }
+  .logo { font-size: 19px; }
+
+  .burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 1px solid var(--bordure-forte);
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    z-index: 30;
+  }
+  .burger-icone,
+  .burger-icone::before,
+  .burger-icone::after {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--texte);
+    border-radius: 2px;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .burger-icone { position: relative; }
+  .burger-icone::before,
+  .burger-icone::after { content: ''; position: absolute; left: 0; }
+  .burger-icone::before { top: -6px; }
+  .burger-icone::after { top: 6px; }
+  .burger-icone.ouvert { background: transparent; }
+  .burger-icone.ouvert::before { transform: translateY(6px) rotate(45deg); }
+  .burger-icone.ouvert::after { transform: translateY(-6px) rotate(-45deg); }
+
+  .menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(78vw, 300px);
+    background: var(--surface);
+    border-left: 1px solid var(--bordure);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 96px 28px 28px;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0.25s;
+    z-index: 20;
+  }
+  .menu.ouvert { transform: translateX(0); visibility: visible; }
+  .menu .nav { flex-direction: column; gap: 22px; font-size: 18px; }
+  .menu .nav a { color: var(--texte); }
+
+  .menu-fond {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 15;
+  }
+}
