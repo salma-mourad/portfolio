@@ -1,0 +1,44 @@
+/* Palette « Noir & turquoise » */
+:root {
+  --fond: #0A0C0D;          /* noir doux */
+  --surface: #121617;
+  --surface-2: #1A1F21;
+  --bordure: #242A2C;
+  --bordure-forte: #3A4245;
+  --texte: #F3F1EC;         /* blanc chaud, s'accorde aux tons de la photo */
+  --texte-doux: #BDC4C3;
+  --texte-discret: #9AA3A3;
+  --accent: #2EC4B6;        /* turquoise */
+  --accent-clair: #7FE3D8;
+  --accent-fond: #0E2826;
+  --accent-bordure: #1D4B47;
+  --titre: 'Space Grotesk', system-ui, sans-serif;
+  --corps: 'Inter', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--corps);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--titre); margin: 0; }
+p { margin: 0; }
+img { max-width: 100%; display: block; }
+a { color: var(--accent); }
+a:hover { color: var(--accent-clair); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
